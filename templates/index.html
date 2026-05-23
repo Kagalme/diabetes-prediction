@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediksi Diabetes Mellitus - XGBoost AI</title>
+    <meta name="description" content="Sistem prediksi risiko diabetes mellitus menggunakan algoritma XGBoost dengan SMOTE-ENN dan optimasi hyperparameter">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Link to Modular Premium CSS Style -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Background layers -->
+    <div class="bg-aurora">
+        <div class="aurora-blob"></div>
+        <div class="aurora-blob"></div>
+        <div class="aurora-blob"></div>
+    </div>
+    <div class="bg-grid"></div>
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a class="nav-brand" href="#">
+                <div class="nav-logo"><i class="fas fa-heartbeat"></i></div>
+                <div>
+                    <div class="nav-title">DiabetesPredict</div>
+                    <div class="nav-subtitle">XGBoost AI Engine</div>
+                </div>
+            </a>
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="showPage('predict')" id="tab-predict">
+                    <i class="fas fa-wand-magic-sparkles"></i> Prediksi
+                </button>
+                <button class="nav-tab" onclick="showPage('info')" id="tab-info">
+                    <i class="fas fa-database"></i> Dataset
+                </button>
+                <button class="nav-tab" onclick="showPage('method')" id="tab-method">
+                    <i class="fas fa-diagram-project"></i> Metodologi
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile bottom nav -->
+    <div class="mobile-nav">
+        <button class="mob-tab active" onclick="showPage('predict')" id="mob-predict">
+            <i class="fas fa-wand-magic-sparkles"></i> Prediksi
+        </button>
+        <button class="mob-tab" onclick="showPage('info')" id="mob-info">
+            <i class="fas fa-database"></i> Dataset
+        </button>
+        <button class="mob-tab" onclick="showPage('method')" id="mob-method">
+            <i class="fas fa-diagram-project"></i> Metode
+        </button>
+    </div>
+
+    <!-- =============================================
+         PAGE: PREDICTION
+         ============================================= -->
+    <div class="page active" id="page-predict">
+        <div class="container">
+            <div class="hero">
+                <div class="hero-pill">
+                    <span class="pulse-dot"></span>
+                    Model Aktif &mdash; XGBoost + SMOTE-ENN + Hyperparameter Tuning
+                </div>
+                <h1>
+                    <span class="gradient-text">Prediksi Risiko</span>
+                    <span class="line-2">Diabetes Mellitus</span>
+                </h1>
+                <p>Masukkan 8 parameter medis untuk mendapatkan analisis risiko diabetes secara real-time menggunakan model machine learning XGBoost yang telah dioptimasi.</p>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">768</div>
+                        <div class="hero-stat-label">Data Training</div>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">8</div>
+                        <div class="hero-stat-label">Fitur Medis</div>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">K=5</div>
+                        <div class="hero-stat-label">Cross Validation</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INPUT FORM -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon-wrap gradient-2"><i class="fas fa-clipboard-list"></i></div>
+                    <div>
+                        <div class="card-title">Input Data Medis</div>
+                        <div class="card-desc">Isi semua parameter diagnostik di bawah ini</div>
+                    </div>
+                </div>
+
+                <form id="predict-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label"><i class="fa-solid fa-baby label-icon"></i> Pregnancies</label>
+                            <input type="number" class="form-input" id="pregnancies" placeholder="Contoh: 2" min="0" max="20" step="1" required>
+                            <div class="form-hint">Jumlah kehamilan (0–20)</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><i class="fa-solid fa-droplet label-icon"></i> Glucose</label>
+                            <input type="number" class="form-input" id="glucose" placeholder="Contoh: 120" min="0" max="300" step="1" required>
+                            <div class="form-hint">Glukosa plasma mg/dL · Normal: 70-100</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><i class="fa-solid fa-heart-pulse label-icon"></i> Blood Pressure</label>
+                            <input type="number" class="form-input" id="bloodPressure" placeholder="Contoh: 80" min="0" max="200" step="1" required>
+                            <div class="form-hint">Tekanan darah diastolik mm Hg · Normal: 60-80</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><i class="fa-solid fa-hand label-icon"></i> Skin Thickness</label>
+                            <input type="number" class="form-input" id="skinThickness" placeholder="Contoh: 25" min="0" max="100" step="1" required>
+                            <div class="form-hint">Ketebalan lipatan kulit trisep mm</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><i class="fa-solid fa-syringe label-icon"></i> Insulin</label>
+                            <input type="number" class="form-input" id="insulin" placeholder="Contoh: 85" min="0" max="900" step="1" required>
+                            <div class="form-hint">Insulin serum 2 jam mu U/ml · Normal: 16-166</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><i class="fa-solid fa-weight-scale label-icon"></i> BMI</label>
+                            <input type="number" class="form-input" id="bmi" placeholder="Contoh: 28.5" min="0" max="70" step="0.1" required>
+                            <div class="form-hint">Body Mass Index kg/m² · Normal: 18.5-24.9</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><i class="fa-solid fa-dna label-icon"></i> Diabetes Pedigree</label>
+                            <input type="number" class="form-input" id="dpf" placeholder="Contoh: 0.5" min="0" max="3" step="0.001" required>
+                            <div class="form-hint">Fungsi silsilah diabetes (0.078–2.42)</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><i class="fa-solid fa-calendar-days label-icon"></i> Age</label>
+                            <input type="number" class="form-input" id="age" placeholder="Contoh: 45" min="1" max="120" step="1" required>
+                            <div class="form-hint">Usia pasien dalam tahun</div>
+                        </div>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="submit" class="btn btn-primary" id="submit-btn">
+                            <span class="btn-label"><i class="fas fa-bolt"></i> Analisis Sekarang</span>
+                            <span class="spinner"></span>
+                        </button>
+                        <button type="button" class="btn btn-ghost" onclick="resetAll()">
+                            <i class="fas fa-arrow-rotate-left"></i> Reset
+                        </button>
+                        <button type="button" class="btn btn-ghost" onclick="loadSample()">
+                            <i class="fas fa-flask-vial"></i> Data Contoh
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- RESULT -->
+            <div id="result-area">
+                <!-- Main result -->
+                <div class="card" style="margin-top:24px">
+                    <div class="card-header">
+                        <div class="card-icon-wrap gradient-1"><i class="fas fa-chart-pie"></i></div>
+                        <div>
+                            <div class="card-title">Hasil Analisis</div>
+                            <div class="card-desc">Prediksi model XGBoost yang telah dioptimasi</div>
+                        </div>
+                    </div>
+
+                    <div class="result-hero">
+                        <div class="result-ring">
+                            <svg viewBox="0 0 160 160">
+                                <circle class="ring-bg" cx="80" cy="80" r="70"/>
+                                <circle class="ring-fill" id="ring-fill" cx="80" cy="80" r="70"/>
+                            </svg>
+                            <div class="result-ring-center">
+                                <div class="result-ring-pct" id="ring-pct">0%</div>
+                                <div class="result-ring-label">Confidence</div>
+                            </div>
+                        </div>
+                        <div class="result-diagnosis" id="res-diagnosis">-</div>
+                        <div id="res-badge-wrap"></div>
+                    </div>
+
+                    <div class="prob-compare">
+                        <div class="prob-side">
+                            <div class="prob-side-value" id="prob-safe" style="color:var(--success)">-</div>
+                            <div class="prob-side-label">Non-Diabetes</div>
+                        </div>
+                        <div class="prob-vs">VS</div>
+                        <div class="prob-side">
+                            <div class="prob-side-value" id="prob-risk" style="color:var(--danger)">-</div>
+                            <div class="prob-side-label">Diabetes</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-row">
+                        <div class="metric-chip">
+                            <div class="metric-chip-value" id="mc-confidence" style="color:var(--accent-4)">-</div>
+                            <div class="metric-chip-label">Confidence</div>
+                        </div>
+                        <div class="metric-chip">
+                            <div class="metric-chip-value" id="mc-risk" style="color:var(--success)">-</div>
+                            <div class="metric-chip-label">Level Risiko</div>
+                        </div>
+                        <div class="metric-chip">
+                            <div class="metric-chip-value" style="color:var(--accent-6)">XGBoost</div>
+                            <div class="metric-chip-label">Model</div>
+                        </div>
+                        <div class="metric-chip">
+                            <div class="metric-chip-value" style="color:var(--accent-5)">SMOTE-ENN</div>
+                            <div class="metric-chip-label">Balancing</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suggestions -->
+                <div class="card" style="margin-top:20px">
+                    <div class="card-header">
+                        <div class="card-icon-wrap gradient-3"><i class="fas fa-lightbulb"></i></div>
+                        <div>
+                            <div class="card-title">Saran Kesehatan</div>
+                            <div class="card-desc">Rekomendasi berdasarkan parameter yang dimasukkan</div>
+                        </div>
+                    </div>
+                    <div class="sug-list" id="sug-list"></div>
+                </div>
+
+                <!-- Feature Importance -->
+                <div class="card" style="margin-top:20px">
+                    <div class="card-header">
+                        <div class="card-icon-wrap gradient-4"><i class="fas fa-ranking-star"></i></div>
+                        <div>
+                            <div class="card-title">Feature Importance</div>
+                            <div class="card-desc">Kontribusi setiap fitur terhadap keputusan model</div>
+                        </div>
+                    </div>
+                    <div class="feat-list" id="feat-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =============================================
+         PAGE: DATASET INFO
+         ============================================= -->
+    <div class="page" id="page-info">
+        <div class="container">
+            <div class="hero">
+                <h1><span class="gradient-text">Dataset</span><span class="line-2">Pima Indians Diabetes</span></h1>
+                <p>Dataset dari NIDDK berisi 768 data pasien wanita suku Indian Pima dengan 8 fitur diagnostik medis dan 1 variabel target biner.</p>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon-wrap gradient-2"><i class="fas fa-table-cells-large"></i></div>
+                    <div>
+                        <div class="card-title">Deskripsi Fitur</div>
+                        <div class="card-desc">8 fitur diagnostik &bull; 768 sampel &bull; 2 kelas target</div>
+                    </div>
+                </div>
+                <div class="info-grid">
+                    <div class="info-tile"><div class="info-tile-emoji">🤰</div><div><h3>Pregnancies</h3><p>Jumlah kehamilan yang dialami. Diabetes gestasional meningkatkan risiko diabetes tipe 2 di kemudian hari.</p></div></div>
+                    <div class="info-tile"><div class="info-tile-emoji">🩸</div><div><h3>Glucose</h3><p>Konsentrasi glukosa plasma 2 jam setelah tes toleransi glukosa oral (OGTT). Normal: 70–100 mg/dL.</p></div></div>
+                    <div class="info-tile"><div class="info-tile-emoji">💓</div><div><h3>Blood Pressure</h3><p>Tekanan darah diastolik (mm Hg). Hipertensi sering menyertai diabetes tipe 2. Normal: 60–80.</p></div></div>
+                    <div class="info-tile"><div class="info-tile-emoji">📏</div><div><h3>Skin Thickness</h3><p>Ketebalan lipatan kulit trisep (mm). Indikator lemak subkutan yang berkaitan dengan resistensi insulin.</p></div></div>
+                    <div class="info-tile"><div class="info-tile-emoji">💉</div><div><h3>Insulin</h3><p>Kadar insulin serum 2 jam (mu U/ml). Resistensi insulin merupakan penyebab utama diabetes tipe 2.</p></div></div>
+                    <div class="info-tile"><div class="info-tile-emoji">⚖️</div><div><h3>BMI</h3><p>Body Mass Index = berat(kg)/tinggi(m)². Obesitas (BMI &gt; 30) adalah faktor risiko utama diabetes.</p></div></div>
+                    <div class="info-tile"><div class="info-tile-emoji">🧬</div><div><h3>Diabetes Pedigree</h3><p>Fungsi silsilah diabetes yang mengukur pengaruh riwayat keluarga terhadap risiko diabetes.</p></div></div>
+                    <div class="info-tile"><div class="info-tile-emoji">📅</div><div><h3>Age</h3><p>Usia pasien. Risiko diabetes meningkat signifikan setelah usia 45 tahun.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =============================================
+         PAGE: METHODOLOGY
+         ============================================= -->
+    <div class="page" id="page-method">
+        <div class="container">
+            <div class="hero">
+                <h1><span class="gradient-text">Metodologi</span><span class="line-2">Penelitian Data Mining</span></h1>
+                <p>Penerapan K-Fold Stratified Cross Validation dan SMOTE-ENN dengan Optimasi Hyperparameter pada Klasifikasi Diabetes Mellitus Menggunakan XGBoost.</p>
+            </div>
+
+            <div class="method-grid">
+                <div class="method-tile">
+                    <div class="method-tile-icon">⚖️</div>
+                    <div class="tag">Data Balancing</div>
+                    <h3>SMOTE-ENN</h3>
+                    <p>Teknik hybrid yang menggabungkan SMOTE (oversampling kelas minoritas) dan ENN (cleaning noise di perbatasan kelas) untuk menghasilkan dataset yang bersih dan seimbang.</p>
+                </div>
+                <div class="method-tile">
+                    <div class="method-tile-icon">🔄</div>
+                    <div class="tag">Validation</div>
+                    <h3>K-Fold Stratified CV</h3>
+                    <p>Data dibagi menjadi K=5 fold dengan mempertahankan proporsi kelas. Model dilatih dan diuji pada setiap kombinasi fold untuk evaluasi yang robust.</p>
+                </div>
+                <div class="method-tile">
+                    <div class="method-tile-icon">🚀</div>
+                    <div class="tag">Algorithm</div>
+                    <h3>XGBoost</h3>
+                    <p>Algoritma ensemble gradient boosting yang membangun pohon keputusan secara sekuensial, di mana setiap pohon baru memperbaiki kesalahan prediksi sebelumnya.</p>
+                </div>
+                <div class="method-tile">
+                    <div class="method-tile-icon">🎯</div>
+                    <div class="tag">Optimization</div>
+                    <h3>Hyperparameter Tuning</h3>
+                    <p>GridSearchCV secara sistematis mencari kombinasi parameter optimal (learning_rate, max_depth, n_estimators, subsample, dll) untuk performa terbaik.</p>
+                </div>
+            </div>
+
+            <!-- Research Flow Timeline -->
+            <div class="card" style="margin-top:32px">
+                <div class="card-header">
+                    <div class="card-icon-wrap gradient-1"><i class="fas fa-route"></i></div>
+                    <div>
+                        <div class="card-title">Alur Penelitian</div>
+                        <div class="card-desc">Tahapan proses data mining dari awal hingga deployment</div>
+                    </div>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="step-num">Step 1</div>
+                        <h3>Pengambilan Data</h3>
+                        <p>Load Pima Indians Diabetes Dataset — 768 data pasien, 8 fitur diagnostik medis</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="step-num">Step 2</div>
+                        <h3>Exploratory Data Analysis</h3>
+                        <p>Statistik deskriptif, distribusi data, korelasi antar fitur, deteksi outlier, identifikasi missing values</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="step-num">Step 3</div>
+                        <h3>Preprocessing</h3>
+                        <p>Penanganan missing values (median imputation), standardisasi (StandardScaler), penerapan SMOTE-ENN</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="step-num">Step 4</div>
+                        <h3>Modelling</h3>
+                        <p>Training XGBoost dengan K-Fold Stratified CV (K=5) dan optimasi hyperparameter via GridSearchCV</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="step-num">Step 5</div>
+                        <h3>Evaluasi Model</h3>
+                        <p>Accuracy, Precision, Recall, F1-Score, ROC-AUC, Confusion Matrix, perbandingan baseline vs optimized</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="step-num">Step 6</div>
+                        <h3>Deployment Web</h3>
+                        <p>Implementasi model ke aplikasi web interaktif dengan Flask — form input, prediksi real-time, saran kesehatan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <div class="container">
+            <p>&copy; 2026 DiabetesPredict — Proyek Data Mining</p>
+            <div class="footer-tech">
+                <span>XGBoost</span>
+                <span>SMOTE-ENN</span>
+                <span>Stratified K-Fold</span>
+                <span>GridSearchCV</span>
+                <span>Flask</span>
+                <span>Python</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Modular External JS Script -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
