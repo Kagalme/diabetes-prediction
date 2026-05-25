@@ -67,74 +67,14 @@ body {
 /* =============================================
    ANIMATED BACKGROUND
    ============================================= */
-#particles-canvas {
+.bg-simple {
     position: fixed;
     top: 0; left: 0;
     width: 100%; height: 100%;
     z-index: 0;
     pointer-events: none;
-}
-
-.bg-aurora {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
-}
-
-.aurora-blob {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(120px);
-    opacity: 0.4;
-    animation: aurora-drift 20s ease-in-out infinite alternate;
-}
-
-.aurora-blob:nth-child(1) {
-    width: 600px; height: 600px;
-    background: radial-gradient(circle, var(--glow-1), transparent 70%);
-    top: -15%; right: -10%;
-    animation-duration: 22s;
-}
-
-.aurora-blob:nth-child(2) {
-    width: 500px; height: 500px;
-    background: radial-gradient(circle, var(--glow-2), transparent 70%);
-    bottom: -10%; left: -8%;
-    animation-duration: 26s;
-    animation-delay: -5s;
-}
-
-.aurora-blob:nth-child(3) {
-    width: 400px; height: 400px;
-    background: radial-gradient(circle, var(--glow-3), transparent 70%);
-    top: 40%; left: 50%;
-    transform: translateX(-50%);
-    animation-duration: 30s;
-    animation-delay: -10s;
-}
-
-@keyframes aurora-drift {
-    0% { transform: translate(0, 0) scale(1) rotate(0deg); }
-    33% { transform: translate(40px, -30px) scale(1.1) rotate(5deg); }
-    66% { transform: translate(-30px, 40px) scale(0.9) rotate(-5deg); }
-    100% { transform: translate(20px, -20px) scale(1.05) rotate(3deg); }
-}
-
-/* Grid overlay */
-.bg-grid {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    z-index: 0;
-    pointer-events: none;
-    background-image:
-        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 30%, transparent 100%);
+    background: radial-gradient(circle at 50% 20%, rgba(102, 126, 234, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.05) 0%, transparent 50%);
 }
 
 /* =============================================
@@ -213,43 +153,7 @@ body {
     text-transform: uppercase;
 }
 
-.nav-tabs {
-    display: flex;
-    gap: 4px;
-    background: var(--bg-glass);
-    border: 1px solid var(--border-glass);
-    border-radius: var(--radius-full);
-    padding: 4px;
-}
 
-.nav-tab {
-    padding: 9px 20px;
-    border-radius: var(--radius-full);
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: var(--transition-fast);
-    border: none;
-    background: none;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-}
-
-.nav-tab:hover {
-    color: var(--text-secondary);
-    background: var(--bg-glass-hover);
-}
-
-.nav-tab.active {
-    color: var(--text-primary);
-    background: rgba(102, 126, 234, 0.15);
-    box-shadow: 0 0 20px rgba(102, 126, 234, 0.1);
-}
-
-.nav-tab i { font-size: 12px; }
 
 /* =============================================
    MAIN LAYOUT

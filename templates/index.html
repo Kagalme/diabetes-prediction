@@ -13,14 +13,8 @@
 </head>
 <body>
 
-    <!-- Background layers -->
-    <div class="bg-aurora">
-        <div class="aurora-blob"></div>
-        <div class="aurora-blob"></div>
-        <div class="aurora-blob"></div>
-    </div>
-    <div class="bg-grid"></div>
-    <canvas id="particles-canvas"></canvas>
+    <!-- Simple Background -->
+    <div class="bg-simple"></div>
 
     <!-- NAVBAR -->
     <nav class="navbar" id="navbar">
@@ -32,32 +26,10 @@
                     <div class="nav-subtitle">XGBoost AI Engine</div>
                 </div>
             </a>
-            <div class="nav-tabs">
-                <button class="nav-tab active" onclick="showPage('predict')" id="tab-predict">
-                    <i class="fas fa-wand-magic-sparkles"></i> Prediksi
-                </button>
-                <button class="nav-tab" onclick="showPage('info')" id="tab-info">
-                    <i class="fas fa-database"></i> Dataset
-                </button>
-                <button class="nav-tab" onclick="showPage('method')" id="tab-method">
-                    <i class="fas fa-diagram-project"></i> Metodologi
-                </button>
-            </div>
         </div>
     </nav>
 
-    <!-- Mobile bottom nav -->
-    <div class="mobile-nav">
-        <button class="mob-tab active" onclick="showPage('predict')" id="mob-predict">
-            <i class="fas fa-wand-magic-sparkles"></i> Prediksi
-        </button>
-        <button class="mob-tab" onclick="showPage('info')" id="mob-info">
-            <i class="fas fa-database"></i> Dataset
-        </button>
-        <button class="mob-tab" onclick="showPage('method')" id="mob-method">
-            <i class="fas fa-diagram-project"></i> Metode
-        </button>
-    </div>
+
 
     <!-- =============================================
          PAGE: PREDICTION
@@ -74,22 +46,6 @@
                     <span class="line-2">Diabetes Mellitus</span>
                 </h1>
                 <p>Masukkan 8 parameter medis untuk mendapatkan analisis risiko diabetes secara real-time menggunakan model machine learning XGBoost yang telah dioptimasi.</p>
-                <div class="hero-stats">
-                    <div class="hero-stat">
-                        <div class="hero-stat-value">768</div>
-                        <div class="hero-stat-label">Data Training</div>
-                    </div>
-                    <div class="hero-stat-divider"></div>
-                    <div class="hero-stat">
-                        <div class="hero-stat-value">8</div>
-                        <div class="hero-stat-label">Fitur Medis</div>
-                    </div>
-                    <div class="hero-stat-divider"></div>
-                    <div class="hero-stat">
-                        <div class="hero-stat-value">K=5</div>
-                        <div class="hero-stat-label">Cross Validation</div>
-                    </div>
-                </div>
             </div>
 
             <!-- INPUT FORM -->
@@ -247,118 +203,7 @@
         </div>
     </div>
 
-    <!-- =============================================
-         PAGE: DATASET INFO
-         ============================================= -->
-    <div class="page" id="page-info">
-        <div class="container">
-            <div class="hero">
-                <h1><span class="gradient-text">Dataset</span><span class="line-2">Pima Indians Diabetes</span></h1>
-                <p>Dataset dari NIDDK berisi 768 data pasien wanita suku Indian Pima dengan 8 fitur diagnostik medis dan 1 variabel target biner.</p>
-            </div>
-            <div class="card">
-                <div class="card-header">
-                    <div class="card-icon-wrap gradient-2"><i class="fas fa-table-cells-large"></i></div>
-                    <div>
-                        <div class="card-title">Deskripsi Fitur</div>
-                        <div class="card-desc">8 fitur diagnostik &bull; 768 sampel &bull; 2 kelas target</div>
-                    </div>
-                </div>
-                <div class="info-grid">
-                    <div class="info-tile"><div class="info-tile-emoji">🤰</div><div><h3>Pregnancies</h3><p>Jumlah kehamilan yang dialami. Diabetes gestasional meningkatkan risiko diabetes tipe 2 di kemudian hari.</p></div></div>
-                    <div class="info-tile"><div class="info-tile-emoji">🩸</div><div><h3>Glucose</h3><p>Konsentrasi glukosa plasma 2 jam setelah tes toleransi glukosa oral (OGTT). Normal: 70–100 mg/dL.</p></div></div>
-                    <div class="info-tile"><div class="info-tile-emoji">💓</div><div><h3>Blood Pressure</h3><p>Tekanan darah diastolik (mm Hg). Hipertensi sering menyertai diabetes tipe 2. Normal: 60–80.</p></div></div>
-                    <div class="info-tile"><div class="info-tile-emoji">📏</div><div><h3>Skin Thickness</h3><p>Ketebalan lipatan kulit trisep (mm). Indikator lemak subkutan yang berkaitan dengan resistensi insulin.</p></div></div>
-                    <div class="info-tile"><div class="info-tile-emoji">💉</div><div><h3>Insulin</h3><p>Kadar insulin serum 2 jam (mu U/ml). Resistensi insulin merupakan penyebab utama diabetes tipe 2.</p></div></div>
-                    <div class="info-tile"><div class="info-tile-emoji">⚖️</div><div><h3>BMI</h3><p>Body Mass Index = berat(kg)/tinggi(m)². Obesitas (BMI &gt; 30) adalah faktor risiko utama diabetes.</p></div></div>
-                    <div class="info-tile"><div class="info-tile-emoji">🧬</div><div><h3>Diabetes Pedigree</h3><p>Fungsi silsilah diabetes yang mengukur pengaruh riwayat keluarga terhadap risiko diabetes.</p></div></div>
-                    <div class="info-tile"><div class="info-tile-emoji">📅</div><div><h3>Age</h3><p>Usia pasien. Risiko diabetes meningkat signifikan setelah usia 45 tahun.</p></div></div>
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <!-- =============================================
-         PAGE: METHODOLOGY
-         ============================================= -->
-    <div class="page" id="page-method">
-        <div class="container">
-            <div class="hero">
-                <h1><span class="gradient-text">Metodologi</span><span class="line-2">Penelitian Data Mining</span></h1>
-                <p>Penerapan K-Fold Stratified Cross Validation dan SMOTE-ENN dengan Optimasi Hyperparameter pada Klasifikasi Diabetes Mellitus Menggunakan XGBoost.</p>
-            </div>
-
-            <div class="method-grid">
-                <div class="method-tile">
-                    <div class="method-tile-icon">⚖️</div>
-                    <div class="tag">Data Balancing</div>
-                    <h3>SMOTE-ENN</h3>
-                    <p>Teknik hybrid yang menggabungkan SMOTE (oversampling kelas minoritas) dan ENN (cleaning noise di perbatasan kelas) untuk menghasilkan dataset yang bersih dan seimbang.</p>
-                </div>
-                <div class="method-tile">
-                    <div class="method-tile-icon">🔄</div>
-                    <div class="tag">Validation</div>
-                    <h3>K-Fold Stratified CV</h3>
-                    <p>Data dibagi menjadi K=5 fold dengan mempertahankan proporsi kelas. Model dilatih dan diuji pada setiap kombinasi fold untuk evaluasi yang robust.</p>
-                </div>
-                <div class="method-tile">
-                    <div class="method-tile-icon">🚀</div>
-                    <div class="tag">Algorithm</div>
-                    <h3>XGBoost</h3>
-                    <p>Algoritma ensemble gradient boosting yang membangun pohon keputusan secara sekuensial, di mana setiap pohon baru memperbaiki kesalahan prediksi sebelumnya.</p>
-                </div>
-                <div class="method-tile">
-                    <div class="method-tile-icon">🎯</div>
-                    <div class="tag">Optimization</div>
-                    <h3>Hyperparameter Tuning</h3>
-                    <p>GridSearchCV secara sistematis mencari kombinasi parameter optimal (learning_rate, max_depth, n_estimators, subsample, dll) untuk performa terbaik.</p>
-                </div>
-            </div>
-
-            <!-- Research Flow Timeline -->
-            <div class="card" style="margin-top:32px">
-                <div class="card-header">
-                    <div class="card-icon-wrap gradient-1"><i class="fas fa-route"></i></div>
-                    <div>
-                        <div class="card-title">Alur Penelitian</div>
-                        <div class="card-desc">Tahapan proses data mining dari awal hingga deployment</div>
-                    </div>
-                </div>
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <div class="step-num">Step 1</div>
-                        <h3>Pengambilan Data</h3>
-                        <p>Load Pima Indians Diabetes Dataset — 768 data pasien, 8 fitur diagnostik medis</p>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="step-num">Step 2</div>
-                        <h3>Exploratory Data Analysis</h3>
-                        <p>Statistik deskriptif, distribusi data, korelasi antar fitur, deteksi outlier, identifikasi missing values</p>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="step-num">Step 3</div>
-                        <h3>Preprocessing</h3>
-                        <p>Penanganan missing values (median imputation), standardisasi (StandardScaler), penerapan SMOTE-ENN</p>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="step-num">Step 4</div>
-                        <h3>Modelling</h3>
-                        <p>Training XGBoost dengan K-Fold Stratified CV (K=5) dan optimasi hyperparameter via GridSearchCV</p>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="step-num">Step 5</div>
-                        <h3>Evaluasi Model</h3>
-                        <p>Accuracy, Precision, Recall, F1-Score, ROC-AUC, Confusion Matrix, perbandingan baseline vs optimized</p>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="step-num">Step 6</div>
-                        <h3>Deployment Web</h3>
-                        <p>Implementasi model ke aplikasi web interaktif dengan Flask — form input, prediksi real-time, saran kesehatan</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- FOOTER -->
     <div class="footer">
