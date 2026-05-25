@@ -1,16 +1,21 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prediksi Diabetes Mellitus - XGBoost AI</title>
-    <meta name="description" content="Sistem prediksi risiko diabetes mellitus menggunakan algoritma XGBoost dengan SMOTE-ENN dan optimasi hyperparameter">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta name="description"
+        content="Sistem prediksi risiko diabetes mellitus menggunakan algoritma XGBoost dengan SMOTE-ENN dan optimasi hyperparameter">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-    
+
     <!-- Link to Modular Premium CSS Style -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body>
 
     <!-- Simple Background -->
@@ -23,7 +28,7 @@
                 <div class="nav-logo"><i class="fas fa-heartbeat"></i></div>
                 <div>
                     <div class="nav-title">DiabetesPredict</div>
-                    <div class="nav-subtitle">XGBoost AI Engine</div>
+                    <div class="nav-subtitle">Data Mining</div>
                 </div>
             </a>
         </div>
@@ -45,7 +50,8 @@
                     <span class="gradient-text">Prediksi Risiko</span>
                     <span class="line-2">Diabetes Mellitus</span>
                 </h1>
-                <p>Masukkan 8 parameter medis untuk mendapatkan analisis risiko diabetes secara real-time menggunakan model machine learning XGBoost yang telah dioptimasi.</p>
+                <p>Masukkan 8 parameter medis untuk mendapatkan analisis risiko diabetes secara real-time menggunakan
+                    model machine learning XGBoost yang telah dioptimasi.</p>
             </div>
 
             <!-- INPUT FORM -->
@@ -62,42 +68,52 @@
                     <div class="form-grid">
                         <div class="form-group">
                             <label class="form-label"><i class="fa-solid fa-baby label-icon"></i> Pregnancies</label>
-                            <input type="number" class="form-input" id="pregnancies" placeholder="Contoh: 2" min="0" max="20" step="1" required>
+                            <input type="number" class="form-input" id="pregnancies" placeholder="Contoh: 2" min="0"
+                                max="20" step="1" required>
                             <div class="form-hint">Jumlah kehamilan (0–20)</div>
                         </div>
                         <div class="form-group">
                             <label class="form-label"><i class="fa-solid fa-droplet label-icon"></i> Glucose</label>
-                            <input type="number" class="form-input" id="glucose" placeholder="Contoh: 120" min="0" max="300" step="1" required>
+                            <input type="number" class="form-input" id="glucose" placeholder="Contoh: 120" min="0"
+                                max="300" step="1" required>
                             <div class="form-hint">Glukosa plasma mg/dL · Normal: 70-100</div>
                         </div>
                         <div class="form-group">
-                            <label class="form-label"><i class="fa-solid fa-heart-pulse label-icon"></i> Blood Pressure</label>
-                            <input type="number" class="form-input" id="bloodPressure" placeholder="Contoh: 80" min="0" max="200" step="1" required>
+                            <label class="form-label"><i class="fa-solid fa-heart-pulse label-icon"></i> Blood
+                                Pressure</label>
+                            <input type="number" class="form-input" id="bloodPressure" placeholder="Contoh: 80" min="0"
+                                max="200" step="1" required>
                             <div class="form-hint">Tekanan darah diastolik mm Hg · Normal: 60-80</div>
                         </div>
                         <div class="form-group">
                             <label class="form-label"><i class="fa-solid fa-hand label-icon"></i> Skin Thickness</label>
-                            <input type="number" class="form-input" id="skinThickness" placeholder="Contoh: 25" min="0" max="100" step="1" required>
+                            <input type="number" class="form-input" id="skinThickness" placeholder="Contoh: 25" min="0"
+                                max="100" step="1" required>
                             <div class="form-hint">Ketebalan lipatan kulit trisep mm</div>
                         </div>
                         <div class="form-group">
                             <label class="form-label"><i class="fa-solid fa-syringe label-icon"></i> Insulin</label>
-                            <input type="number" class="form-input" id="insulin" placeholder="Contoh: 85" min="0" max="900" step="1" required>
+                            <input type="number" class="form-input" id="insulin" placeholder="Contoh: 85" min="0"
+                                max="900" step="1" required>
                             <div class="form-hint">Insulin serum 2 jam mu U/ml · Normal: 16-166</div>
                         </div>
                         <div class="form-group">
                             <label class="form-label"><i class="fa-solid fa-weight-scale label-icon"></i> BMI</label>
-                            <input type="number" class="form-input" id="bmi" placeholder="Contoh: 28.5" min="0" max="70" step="0.1" required>
+                            <input type="number" class="form-input" id="bmi" placeholder="Contoh: 28.5" min="0" max="70"
+                                step="0.1" required>
                             <div class="form-hint">Body Mass Index kg/m² · Normal: 18.5-24.9</div>
                         </div>
                         <div class="form-group">
-                            <label class="form-label"><i class="fa-solid fa-dna label-icon"></i> Diabetes Pedigree</label>
-                            <input type="number" class="form-input" id="dpf" placeholder="Contoh: 0.5" min="0" max="3" step="0.001" required>
+                            <label class="form-label"><i class="fa-solid fa-dna label-icon"></i> Diabetes
+                                Pedigree</label>
+                            <input type="number" class="form-input" id="dpf" placeholder="Contoh: 0.5" min="0" max="3"
+                                step="0.001" required>
                             <div class="form-hint">Fungsi silsilah diabetes (0.078–2.42)</div>
                         </div>
                         <div class="form-group">
                             <label class="form-label"><i class="fa-solid fa-calendar-days label-icon"></i> Age</label>
-                            <input type="number" class="form-input" id="age" placeholder="Contoh: 45" min="1" max="120" step="1" required>
+                            <input type="number" class="form-input" id="age" placeholder="Contoh: 45" min="1" max="120"
+                                step="1" required>
                             <div class="form-hint">Usia pasien dalam tahun</div>
                         </div>
                     </div>
@@ -132,8 +148,8 @@
                     <div class="result-hero">
                         <div class="result-ring">
                             <svg viewBox="0 0 160 160">
-                                <circle class="ring-bg" cx="80" cy="80" r="70"/>
-                                <circle class="ring-fill" id="ring-fill" cx="80" cy="80" r="70"/>
+                                <circle class="ring-bg" cx="80" cy="80" r="70" />
+                                <circle class="ring-fill" id="ring-fill" cx="80" cy="80" r="70" />
                             </svg>
                             <div class="result-ring-center">
                                 <div class="result-ring-pct" id="ring-pct">0%</div>
@@ -208,14 +224,10 @@
     <!-- FOOTER -->
     <div class="footer">
         <div class="container">
-            <p>&copy; 2026 DiabetesPredict — Proyek Data Mining</p>
+            <p>&copy;DiabetesPredict — Proyek Data Mining</p>
             <div class="footer-tech">
-                <span>XGBoost</span>
-                <span>SMOTE-ENN</span>
-                <span>Stratified K-Fold</span>
-                <span>GridSearchCV</span>
-                <span>Flask</span>
-                <span>Python</span>
+                <span>23.11.5758</span>
+                <span>Muhammad Nurhaqie Windyarto</span>
             </div>
         </div>
     </div>
@@ -223,4 +235,5 @@
     <!-- Load Modular External JS Script -->
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
+
 </html>
